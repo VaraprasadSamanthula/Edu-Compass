@@ -1,0 +1,46 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import Header from './components/layout/Header'
+import Footer from './components/layout/Footer'
+import LandingPage from './pages/LandingPage'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
+import DashboardPage from './pages/DashboardPage'
+import './App.css'
+
+function App() {
+  const { i18n } = useTranslation()
+
+  return (
+    <Router>
+      <div className="flex flex-col min-h-screen bg-white">
+        <Header />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route
+              path="*"
+              element={
+                <div className="container py-16 text-center">
+                  <h1 className="text-4xl font-bold mb-4">Page Not Found</h1>
+                  <p className="text-gray-600 mb-8">
+                    The page you are looking for does not exist.
+                  </p>
+                  <a href="/" className="text-blue-600 hover:text-blue-700 font-semibold">
+                    Return to Home
+                  </a>
+                </div>
+              }
+            />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
+  )
+}
+
+export default App

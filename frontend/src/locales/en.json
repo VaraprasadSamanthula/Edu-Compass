@@ -1,0 +1,16 @@
+{
+  "appTitle": "Edu Compass",
+  "tagline": "Navigate Your Future",
+  "header.home": "Home",
+  "header.about": "About",
+  "header.language": "Language",
+  "landing.hero.title": "Navigate Your Future",
+  "landing.hero.subtitle": "AI-enabled career guidance and mentorship platform for government school students",
+  "landing.about.title": "About Edu Compass",
+  "landing.about.description": "Edu Compass helps government school students explore diverse career opportunities, understand affordable educational pathways, and connect with verified mentors.",
+  "landing.status": "🚀 Development in Progress (Phase 1)",
+  "landing.cta.explore": "Explore Careers",
+  "landing.cta.mentor": "Become a Mentor",
+  "footer.privacy": "Privacy",
+  "footer.terms": "Terms of Service"
+}

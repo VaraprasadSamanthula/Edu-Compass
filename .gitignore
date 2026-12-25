@@ -1,0 +1,109 @@
+# Credentials and Secrets
+.env
+.env.local
+.env.*.local
+.env.production.local
+.envrc
+
+# Private keys and tokens
+*.pem
+*.key
+private_key.txt
+secrets/
+
+# Node and Package Management
+node_modules/
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn/cache/
+.yarn/install-state.gz
+
+# Build Output
+dist/
+build/
+out/
+.next/
+.turbo/
+
+# Development
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+*.code-workspace
+
+# Testing
+coverage/
+.nyc_output/
+.mocha
+.jest_cache/
+.vitest/
+
+# Logs
+logs/
+*.log
+lerna-debug.log*
+
+# Temporary and Cache Files
+tmp/
+temp/
+*.tmp
+.cache/
+.eslintcache
+.prettierignore
+
+# IDE and Editor
+*.iml
+*.iws
+*.ipr
+.classpath
+.c9/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS Specific
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Local Database (if using local PostgreSQL for development)
+postgres_data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Supabase Local Emulator
+.supabase/
+
+# Render Local Build Artifacts
+.render/
+
+# Real Student Data and Backups
+database_backups/
+*.sql
+*.sqlc
+database_exports/
+student_data_export.json
+
+# Sensitive Configuration
+.kiro/settings/
+.kiro/secrets/
+
+# Miscellaneous
+*.bak
+.env.backup
+config.backup.json
