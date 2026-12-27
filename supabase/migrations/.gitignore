@@ -1,0 +1,2 @@
+# Override parent .gitignore to track SQL migrations
+!*.sql

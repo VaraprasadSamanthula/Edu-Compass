@@ -94,10 +94,9 @@ postgres_data/
 
 # Real Student Data and Backups
 database_backups/
-*.sql
-*.sqlc
 database_exports/
 student_data_export.json
+# Note: *.sql is tracked in supabase/migrations/ (database migrations)
 
 # Sensitive Configuration
 .kiro/settings/
