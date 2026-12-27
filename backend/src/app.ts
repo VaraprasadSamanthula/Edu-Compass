@@ -8,6 +8,7 @@ import { getEnv } from './config/env'
 import { initializeSupabase } from './integrations/supabase'
 import authRoutes from './modules/auth/auth.routes'
 import onboardingRoutes from './modules/onboarding/onboarding.routes'
+import careersRoutes from './modules/careers/careers.routes'
 import logger from './utils/logger'
 
 const env = getEnv()
@@ -60,6 +61,9 @@ export function createApp() {
 
   // Onboarding routes
   app.use(`${env.API_PREFIX}/onboarding`, onboardingRoutes)
+
+  // Careers routes
+  app.use(`${env.API_PREFIX}/careers`, careersRoutes)
 
   // 404 handler for unknown /api routes
   app.use(`${env.API_PREFIX}/*`, (_req: Request, res: Response) => {

@@ -1,0 +1,70 @@
+PHASE 2 FINAL VERIFICATION - After Rate Limit Reset
+======================================================
+
+Time: 13:25:00+ IST (after 15-min window)
+
+TESTS TO EXECUTE:
+
+1. Register Student Account
+   Email: phase2student.test@example.com
+   Password: SecureTest@2026
+   Role: student
+   Expected: 201, user.id returned
+
+2. Register Mentor Account  
+   Email: phase2mentor.test@example.com
+   Password: SecureTest@2026
+   Role: mentor
+   Expected: 201, user.id returned
+
+3. Login Student
+   Expected: 200, access_token + refresh cookie
+
+4. Get Current User (Protected)
+   Header: Authorization Bearer token
+   Expected: 200, user data returned
+
+5. Get Current User (No Token)
+   Expected: 401 Unauthorized
+
+6. Get Current User (Invalid Token)
+   Expected: 401 Unauthorized
+
+7. Logout
+   Expected: 200 OK
+
+8. Verify Database Records
+   - Check profiles table (2 records created)
+   - Check role_assignments (2 pending records)
+   - Verify RLS policies blocked unauthorized access
+
+9. Test Onboarding Endpoints
+   - Requires approved role (use admin console approval first)
+   - Student onboarding: POST /api/onboarding/student
+   - Mentor onboarding: POST /api/onboarding/mentor
+
+10. Cross-User Authorization Test
+    - Create 2 student accounts
+    - Verify Student A cannot read Student B data via RLS
+    - Verify cross-student isolation enforced
+
+11. Responsive Design
+    - LoginPage on 375px, 768px, 1920px
+    - RegisterPage responsive
+    - DashboardPage responsive
+
+EXECUTION PLAN:
+- All tests use curl or PowerShell with proper error handling
+- Document actual responses vs expected
+- Verify database directly after each test
+- Report any authorization violations
+- Do NOT disable or weaken rate limiter
+- Do NOT create multiple test accounts beyond what's needed
+
+EXPECTED OUTCOMES:
+✓ Auth flow works end-to-end
+✓ RLS policies block unauthorized access  
+✓ Onboarding persists to database
+✓ Responsive design verified
+✓ All security hardlines maintained
+✓ Zero-cost operation maintained
