@@ -10,6 +10,7 @@ import authRoutes from './modules/auth/auth.routes'
 import onboardingRoutes from './modules/onboarding/onboarding.routes'
 import careersRoutes from './modules/careers/careers.routes'
 import assessmentRoutes from './modules/assessment/assessment.routes'
+import roadmapRoutes from './modules/roadmap/roadmap.routes'
 import logger from './utils/logger'
 
 const env = getEnv()
@@ -68,6 +69,9 @@ export function createApp() {
 
   // Assessment routes
   app.use(`${env.API_PREFIX}/assessments`, assessmentRoutes)
+
+  // Roadmap routes
+  app.use(`${env.API_PREFIX}/roadmaps`, roadmapRoutes)
 
   // 404 handler for unknown /api routes
   app.use(`${env.API_PREFIX}/*`, (_req: Request, res: Response) => {
