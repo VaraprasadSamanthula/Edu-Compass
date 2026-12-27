@@ -11,6 +11,11 @@ import CareerDetailPage from './pages/CareerDetailPage'
 import CareerComparisonPage from './pages/CareerComparisonPage'
 import CareerAssessmentPage from './pages/CareerAssessmentPage'
 import InstitutionsListPage from './pages/InstitutionsListPage'
+import InstitutionDetailPage from './pages/InstitutionDetailPage'
+import ScholarshipListPage from './pages/ScholarshipListPage'
+import ScholarshipDetailPage from './pages/ScholarshipDetailPage'
+import RoadmapListPage from './pages/RoadmapListPage'
+import RoadmapDetailPage from './pages/RoadmapDetailPage'
 import './App.css'
 
 function App() {
@@ -31,6 +36,11 @@ function App() {
             <Route path="/careers/:slug" element={<CareerDetailPage />} />
             <Route path="/assessment" element={<CareerAssessmentPage />} />
             <Route path="/institutions" element={<InstitutionsListPage />} />
+            <Route path="/institutions/:slug" element={<InstitutionDetailPage />} />
+            <Route path="/scholarships" element={<ScholarshipListPage />} />
+            <Route path="/scholarships/:id" element={<ScholarshipDetailPage />} />
+            <Route path="/roadmaps" element={<RoadmapListPage />} />
+            <Route path="/roadmaps/:id" element={<RoadmapDetailPage />} />
             <Route
               path="*"
               element={

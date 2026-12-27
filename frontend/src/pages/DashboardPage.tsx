@@ -103,25 +103,40 @@ export default function DashboardPage() {
           </div>
 
           <div className="border-t pt-8">
-            <h2 className="text-xl font-semibold text-gray-900 mb-6">Dashboard (Phase 2 Foundation)</h2>
+            <h2 className="text-xl font-semibold text-gray-900 mb-6">My Dashboard</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {user?.role === 'student' && (
                 <>
-                  <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="p-6 bg-blue-50 rounded-lg border border-blue-200 cursor-pointer hover:shadow-md transition-shadow"
+                    onClick={() => navigate('/careers')}>
                     <h3 className="font-semibold text-blue-900 mb-2">Career Exploration</h3>
-                    <p className="text-sm text-blue-700 mb-4">Coming in Phase 3</p>
-                    <Button disabled size="sm">Explore Careers</Button>
+                    <p className="text-sm text-blue-700 mb-4">Explore 50+ career profiles</p>
+                    <Button size="sm" onClick={() => navigate('/careers')}>Explore Careers</Button>
                   </div>
-                  <div className="p-6 bg-teal-50 rounded-lg border border-teal-200">
+                  <div className="p-6 bg-teal-50 rounded-lg border border-teal-200 cursor-pointer hover:shadow-md transition-shadow"
+                    onClick={() => navigate('/roadmaps')}>
                     <h3 className="font-semibold text-teal-900 mb-2">My Roadmap</h3>
-                    <p className="text-sm text-teal-700 mb-4">Coming in Phase 3</p>
-                    <Button disabled size="sm">View Roadmap</Button>
+                    <p className="text-sm text-teal-700 mb-4">Create and track your career path</p>
+                    <Button size="sm" onClick={() => navigate('/roadmaps')}>View Roadmap</Button>
                   </div>
-                  <div className="p-6 bg-emerald-50 rounded-lg border border-emerald-200">
+                  <div className="p-6 bg-emerald-50 rounded-lg border border-emerald-200 cursor-pointer hover:shadow-md transition-shadow"
+                    onClick={() => navigate('/scholarships')}>
                     <h3 className="font-semibold text-emerald-900 mb-2">Scholarships</h3>
-                    <p className="text-sm text-emerald-700 mb-4">Coming in Phase 4</p>
-                    <Button disabled size="sm">Find Scholarships</Button>
+                    <p className="text-sm text-emerald-700 mb-4">Find financial aid opportunities</p>
+                    <Button size="sm" onClick={() => navigate('/scholarships')}>Find Scholarships</Button>
+                  </div>
+                  <div className="p-6 bg-orange-50 rounded-lg border border-orange-200 cursor-pointer hover:shadow-md transition-shadow"
+                    onClick={() => navigate('/institutions')}>
+                    <h3 className="font-semibold text-orange-900 mb-2">Institutions</h3>
+                    <p className="text-sm text-orange-700 mb-4">Browse colleges, polytechnics & ITIs</p>
+                    <Button size="sm" onClick={() => navigate('/institutions')}>Browse Institutions</Button>
+                  </div>
+                  <div className="p-6 bg-purple-50 rounded-lg border border-purple-200 cursor-pointer hover:shadow-md transition-shadow"
+                    onClick={() => navigate('/assessment')}>
+                    <h3 className="font-semibold text-purple-900 mb-2">Career Assessment</h3>
+                    <p className="text-sm text-purple-700 mb-4">Take a guided assessment</p>
+                    <Button size="sm" onClick={() => navigate('/assessment')}>Take Assessment</Button>
                   </div>
                 </>
               )}
@@ -130,7 +145,7 @@ export default function DashboardPage() {
                 <>
                   <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
                     <h3 className="font-semibold text-blue-900 mb-2">My Profile</h3>
-                    <p className="text-sm text-blue-700 mb-4">Pending verification</p>
+                    <p className="text-sm text-blue-700 mb-4">Update your specializations</p>
                     <Button disabled size="sm">Edit Profile</Button>
                   </div>
                   <div className="p-6 bg-teal-50 rounded-lg border border-teal-200">

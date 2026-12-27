@@ -12,6 +12,7 @@ import careersRoutes from './modules/careers/careers.routes'
 import assessmentRoutes from './modules/assessment/assessment.routes'
 import roadmapRoutes from './modules/roadmap/roadmap.routes'
 import institutionsRoutes from './modules/institutions/institutions.routes'
+import scholarshipsRoutes from './modules/scholarships/scholarships.routes'
 import logger from './utils/logger'
 
 const env = getEnv()
@@ -77,7 +78,8 @@ export function createApp() {
   // Institutions routes
   app.use(`${env.API_PREFIX}/institutions`, institutionsRoutes)
 
-  // 404 handler for unknown /api routes
+  // Scholarships routes
+  app.use(`${env.API_PREFIX}/scholarships`, scholarshipsRoutes)
   app.use(`${env.API_PREFIX}/*`, (_req: Request, res: Response) => {
     res.status(404).json({
       error: {
