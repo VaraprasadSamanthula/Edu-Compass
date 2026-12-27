@@ -1,4 +1,4 @@
-import { getSupabaseClient } from '../../integrations/supabase'
+import { getSupabaseClient, createAuthenticatedSupabaseClient } from '../../integrations/supabase'
 import { AppError } from '../../utils/errors'
 import logger from '../../utils/logger'
 import { RegisterRequest, LoginRequest, CurrentUserResponse } from './auth.types'
@@ -46,15 +46,31 @@ export async function registerUser(data: RegisterRequest) {
       })
     }
 
-    // Create pending role assignment
-    const { error: roleError } = await supabase.from('role_assignments').insert({
-      user_id: authData.user.id,
-      role: data.role,
-      status: 'pending',
-    } as never)
+    // Create pending role assignment via RPC with the user's access token
+    // This ensures apply_for_role() receives the correct auth context
+    if (!authData.session?.access_token) {
+      throw new AppError({
+        code: 'ROLE_ASSIGNMENT_FAILED',
+        message: 'Failed to establish user session for role assignment',
+        statusCode: 500,
+      })
+    }
+
+    const authSupabase = createAuthenticatedSupabaseClient(authData.session.access_token)
+    const { data: roleData, error: roleError } = await authSupabase.rpc('apply_for_role', {
+      p_role: data.role,
+    })
 
     if (roleError) {
       logger.error('Role assignment creation error', { error: roleError })
+      throw new AppError({
+        code: 'ROLE_ASSIGNMENT_FAILED',
+        message: roleError.message || 'Failed to create role assignment',
+        statusCode: 500,
+      })
+    }
+
+    if (!roleData) {
       throw new AppError({
         code: 'ROLE_ASSIGNMENT_FAILED',
         message: 'Failed to create role assignment',
@@ -62,7 +78,7 @@ export async function registerUser(data: RegisterRequest) {
       })
     }
 
-    logger.info('User registered', { userId: authData.user.id, email: data.email })
+    logger.info('User registered', { userId: authData.user.id, email: data.email, role: data.role })
 
     return {
       user: {

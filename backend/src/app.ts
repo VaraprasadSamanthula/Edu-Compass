@@ -7,6 +7,7 @@ import { errorHandler } from './middleware/errorHandler'
 import { getEnv } from './config/env'
 import { initializeSupabase } from './integrations/supabase'
 import authRoutes from './modules/auth/auth.routes'
+import onboardingRoutes from './modules/onboarding/onboarding.routes'
 import logger from './utils/logger'
 
 const env = getEnv()
@@ -14,12 +15,19 @@ const env = getEnv()
 export function createApp() {
   const app = express()
 
-  // Initialize Supabase
-  try {
-    initializeSupabase()
-  } catch (error) {
-    logger.warn('Supabase not configured yet. Some endpoints will not be available.')
-  }
+  // Initialize Supabase on first request (after env variables are loaded)
+  let supabaseInitialized = false
+  app.use((req, res, next) => {
+    if (!supabaseInitialized) {
+      try {
+        initializeSupabase()
+        supabaseInitialized = true
+      } catch (error) {
+        logger.warn('Supabase not configured yet. Some endpoints will not be available.')
+      }
+    }
+    next()
+  })
 
   // Security middleware
   app.use(helmet())
@@ -49,6 +57,9 @@ export function createApp() {
 
   // Auth routes
   app.use(`${env.API_PREFIX}/auth`, authRoutes)
+
+  // Onboarding routes
+  app.use(`${env.API_PREFIX}/onboarding`, onboardingRoutes)
 
   // 404 handler for unknown /api routes
   app.use(`${env.API_PREFIX}/*`, (_req: Request, res: Response) => {

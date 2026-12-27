@@ -1,3 +1,15 @@
+import path from 'path'
+import { fileURLToPath } from 'url'
+import dotenv from 'dotenv'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
+// FIRST: Load .env.local - must happen before ANY other module initialization
+const envPath = path.resolve(__dirname, '../../.env.local')
+dotenv.config({ path: envPath })
+
+// SECOND: Now import everything else
 import app from './app'
 import { getEnv } from './config/env'
 import logger from './utils/logger'
