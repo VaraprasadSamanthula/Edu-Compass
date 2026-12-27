@@ -7,6 +7,8 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
 import CareerExplorerPage from './pages/CareerExplorerPage'
+import CareerDetailPage from './pages/CareerDetailPage'
+import CareerComparisonPage from './pages/CareerComparisonPage'
 import './App.css'
 
 function App() {
@@ -23,6 +25,8 @@ function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/careers" element={<CareerExplorerPage />} />
+            <Route path="/careers/compare" element={<CareerComparisonPage />} />
+            <Route path="/careers/:slug" element={<CareerDetailPage />} />
             <Route
               path="*"
               element={
