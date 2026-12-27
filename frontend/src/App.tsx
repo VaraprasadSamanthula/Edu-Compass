@@ -10,6 +10,7 @@ import CareerExplorerPage from './pages/CareerExplorerPage'
 import CareerDetailPage from './pages/CareerDetailPage'
 import CareerComparisonPage from './pages/CareerComparisonPage'
 import CareerAssessmentPage from './pages/CareerAssessmentPage'
+import InstitutionsListPage from './pages/InstitutionsListPage'
 import './App.css'
 
 function App() {
@@ -29,6 +30,7 @@ function App() {
             <Route path="/careers/compare" element={<CareerComparisonPage />} />
             <Route path="/careers/:slug" element={<CareerDetailPage />} />
             <Route path="/assessment" element={<CareerAssessmentPage />} />
+            <Route path="/institutions" element={<InstitutionsListPage />} />
             <Route
               path="*"
               element={
